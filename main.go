@@ -4,131 +4,139 @@ import (
 	"fmt"
 	"math/rand"
 	"strings"
+	"time"
 )
 
+// randint генерирует случайное число в заданном диапазоне.
+func randint(min, max int) int {
+	return rand.Intn(max-min) + min
+}
+
+// attack рассчитывает урон в зависимости от класса.
 func attack(charName, charClass string) string {
-	if charClass == "warrior" {
-		return fmt.Sprintf("%s нанес урон противнику равный %d.", charName, 5+randint(3, 5))
-	}
-
-	if charClass == "mage" {
-		return fmt.Sprintf("%s нанес урон противнику равный %d.", charName, 5+randint(5, 10))
-	}
-
-	if charClass == "healer" {
-		return fmt.Sprintf("%s нанес урон противнику равный %d.", charName, 5+randint(-3, -1))
-	}
-	return "неизвестный класс персонажа"
-}
-
-// обратите внимание на "if else" и на "else"
-func defence(char_name, char_class string) string {
-	if char_class == "warrior" {
-		return fmt.Sprintf("%s блокировал %d урона.", char_name, 10+randint(5, 10))
-	} else if char_class == "mage" {
-		return fmt.Sprintf("%s блокировал %d урона.", char_name, 10+randint(-2, 2))
-	} else if char_class == "healer" {
-		return fmt.Sprintf("%s блокировал %d урона.", char_name, 10+randint(2, 5))
-	} else {
+	var damage int
+	switch charClass {
+	case "warrior":
+		damage = 5 + randint(3, 5)
+	case "mage":
+		damage = 5 + randint(5, 10)
+	case "healer":
+		damage = 5 + randint(-3, -1)
+	default:
 		return "неизвестный класс персонажа"
 	}
+	return fmt.Sprintf("%s нанес урон противнику равный %d.", charName, damage)
 }
 
-// обратите внимание на "if else" и на "else"
+// defence рассчитывает блокировку урона.
+func defence(charName, charClass string) string {
+	var block int
+	switch charClass {
+	case "warrior":
+		block = 10 + randint(5, 10)
+	case "mage":
+		block = 10 + randint(-2, 2)
+	case "healer":
+		block = 10 + randint(2, 5)
+	default:
+		return "неизвестный класс персонажа"
+	}
+	return fmt.Sprintf("%s блокировал %d урона.", charName, block)
+}
+
+// special рассчитывает использование суперсилы.
 func special(charName, charClass string) string {
-	if charClass == "warrior" {
+	switch charClass {
+	case "warrior":
 		return fmt.Sprintf("%s применил специальное умение `Выносливость %d`", charName, 80+25)
-	} else if charClass == "mage" {
+	case "mage":
 		return fmt.Sprintf("%s применил специальное умение `Атака %d`", charName, 5+40)
-	} else if charClass == "healer" {
+	case "healer":
 		return fmt.Sprintf("%s применил специальное умение `Защита %d`", charName, 10+30)
-	} else {
+	default:
 		return "неизвестный класс персонажа"
 	}
 }
 
-// здесь обратите внимание на имена параметров
-func start_training(char_name, char_class string) string {
-	if char_class == "warrior" {
-		fmt.Printf("%s, ты Воитель - отличный боец ближнего боя.\n", char_name)
-	}
-
-	if char_class == "mage" {
-		fmt.Printf("%s, ты Маг - превосходный укротитель стихий.\n", char_name)
-	}
-
-	if char_class == "healer" {
-		fmt.Printf("%s, ты Лекарь - чародей, способный исцелять раны.\n", char_name)
+// startTraining управляет процессом тренировки.
+func startTraining(charName, charClass string) string {
+	switch charClass {
+	case "warrior":
+		fmt.Printf("%s, ты Воитель — отличный боец ближнего боя.\n", charName)
+	case "mage":
+		fmt.Printf("%s, ты Маг — превосходный укротитель стихий.\n", charName)
+	case "healer":
+		fmt.Printf("%s, ты Лекарь — чародей, способный исцелять раны.\n", charName)
 	}
 
 	fmt.Println("Потренируйся управлять своими навыками.")
-	fmt.Println("Введи одну из команд: attack — чтобы атаковать противника,")
-	fmt.Println("defence — чтобы блокировать атаку противника,")
-	fmt.Println("special — чтобы использовать свою суперсилу.")
+	fmt.Println("Введи одну из команд: attack — чтобы атаковать, defence — чтобы блокировать, special — чтобы использовать суперсилу.")
 	fmt.Println("Если не хочешь тренироваться, введи команду skip.")
 
 	var cmd string
-	for cmd != "skip" {
+	for {
 		fmt.Print("Введи команду: ")
-		fmt.Scanf("%s\n", &cmd)
+		fmt.Scan(&cmd)
+		cmd = strings.ToLower(cmd) // Чтобы команды работали в любом регистре
 
-		if cmd == "attack" {
-			fmt.Println(attack(char_name, char_class))
+		if cmd == "skip" {
+			break
 		}
 
-		if cmd == "defence" {
-			fmt.Println(defence(char_name, char_class))
-		}
-
-		if cmd == "special" {
-			fmt.Println(special(char_name, char_class))
+		switch cmd {
+		case "attack":
+			fmt.Println(attack(charName, charClass))
+		case "defence":
+			fmt.Println(defence(charName, charClass))
+		case "special":
+			fmt.Println(special(charName, charClass))
+		default:
+			fmt.Println("Неизвестная команда, попробуй еще раз.")
 		}
 	}
 
 	return "тренировка окончена"
 }
 
-// обратите внимание на имя функции и имена переменных
-func choise_char_class() string {
-	var approve_choice string
-	var char_class string
+// choiceCharClass позволяет выбрать класс персонажа.
+func choiceCharClass() string {
+	var approveChoice string
+	var charClass string
 
-	for approve_choice != "y" {
-		fmt.Print("Введи название персонажа, за которого хочешь играть: Воитель — warrior, Маг — mage, Лекарь — healer: ")
-		fmt.Scanf("%s\n", &char_class)
-		if char_class == "warrior" {
+	for strings.ToLower(approveChoice) != "y" {
+		fmt.Print("Выбери класс: Воитель — warrior, Маг — mage, Лекарь — healer: ")
+		fmt.Scan(&charClass)
+		charClass = strings.ToLower(charClass)
+
+		switch charClass {
+		case "warrior":
 			fmt.Println("Воитель — дерзкий воин ближнего боя. Сильный, выносливый и отважный.")
-		} else if char_class == "mage" {
+		case "mage":
 			fmt.Println("Маг — находчивый воин дальнего боя. Обладает высоким интеллектом.")
-		} else if char_class == "healer" {
-			fmt.Println("Лекарь — могущественный заклинатель. Черпает силы из природы, веры и духов.")
+		case "healer":
+			fmt.Println("Лекарь — могущественный заклинатель. Черпает силы из природы.")
+		default:
+			fmt.Println("Такого класса не существует.")
+			continue
 		}
-		fmt.Print("Нажми (Y), чтобы подтвердить выбор, или любую другую кнопку, чтобы выбрать другого персонажа: ")
-		fmt.Scanf("%s\n", &approve_choice)
-		approve_choice = strings.ToLower(approve_choice)
+
+		fmt.Print("Нажми (Y), чтобы подтвердить выбор, или любую другую кнопку для смены: ")
+		fmt.Scan(&approveChoice)
 	}
-	return char_class
+	return charClass
 }
 
-// обратите внимание на имена переменных
 func main() {
+	rand.Seed(time.Now().UnixNano())
+
 	fmt.Println("Приветствую тебя, искатель приключений!")
-	fmt.Println("Прежде чем начать игру...")
+	var charName string
+	fmt.Print("Прежде чем начать, назови себя: ")
+	fmt.Scan(&charName)
 
-	var char_name string
-	fmt.Print("...назови себя: ")
-	fmt.Scanf("%s\n", &char_name)
-
-	fmt.Printf("Здравствуй, %s\n", char_name)
+	fmt.Printf("Здравствуй, %s!\n", charName)
 	fmt.Println("Сейчас твоя выносливость — 80, атака — 5 и защита — 10.")
-	fmt.Println("Ты можешь выбрать один из трёх путей силы:")
-	fmt.Println("Воитель, Маг, Лекарь")
 
-	char_class := choise_char_class()
-
-	fmt.Println(start_training(char_name, char_class))
-}
-
-func randint(min, max int) int {
-	return rand.Intn(max-min) + min
+	charClass := choiceCharClass()
+	fmt.Println(startTraining(charName, charClass))
 }
