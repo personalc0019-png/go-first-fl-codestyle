@@ -7,12 +7,10 @@ import (
 	"time"
 )
 
-// randint генерирует случайное число в заданном диапазоне.
 func randint(min, max int) int {
 	return rand.Intn(max-min) + min
 }
 
-// attack рассчитывает урон в зависимости от класса.
 func attack(charName, charClass string) string {
 	var damage int
 	switch charClass {
@@ -28,7 +26,6 @@ func attack(charName, charClass string) string {
 	return fmt.Sprintf("%s нанес урон противнику равный %d.", charName, damage)
 }
 
-// defence рассчитывает блокировку урона.
 func defence(charName, charClass string) string {
 	var block int
 	switch charClass {
@@ -44,7 +41,6 @@ func defence(charName, charClass string) string {
 	return fmt.Sprintf("%s блокировал %d урона.", charName, block)
 }
 
-// special рассчитывает использование суперсилы.
 func special(charName, charClass string) string {
 	switch charClass {
 	case "warrior":
@@ -58,7 +54,6 @@ func special(charName, charClass string) string {
 	}
 }
 
-// startTraining управляет процессом тренировки.
 func startTraining(charName, charClass string) string {
 	switch charClass {
 	case "warrior":
@@ -77,7 +72,7 @@ func startTraining(charName, charClass string) string {
 	for {
 		fmt.Print("Введи команду: ")
 		fmt.Scan(&cmd)
-		cmd = strings.ToLower(cmd) // Чтобы команды работали в любом регистре
+		cmd = strings.ToLower(cmd)
 
 		if cmd == "skip" {
 			break
@@ -98,7 +93,6 @@ func startTraining(charName, charClass string) string {
 	return "тренировка окончена"
 }
 
-// choiceCharClass позволяет выбрать класс персонажа.
 func choiceCharClass() string {
 	var approveChoice string
 	var charClass string
